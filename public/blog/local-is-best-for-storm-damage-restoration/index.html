@@ -369,7 +369,7 @@ function addCard(title, body, links) {
   c.appendChild(r); log.appendChild(c); scroll();
 }
 function typing() { const m = el('div', 'm bot'); m.innerHTML = '<span class="typing" aria-label="Typing"><i></i><i></i><i></i></span>'; log.appendChild(m); scroll(); return m; }
-function greet() { log.textContent = ''; addMsg('assistant', "Hi, I'm Superior One's AI assistant. I can get you a free roof inspection in about a minute. How can I help?"); }
+function greet() { log.textContent = ''; addMsg('assistant', "Hi, I'm Superior One's AI assistant. How can we best help you today?"); }
 
 async function saveLead(data) {
   const ref = 'S1-' + Date.now().toString(36).slice(-5).toUpperCase();
