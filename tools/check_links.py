@@ -22,7 +22,7 @@ for f in pages:
         if not ex(q): bad[v].add(p)
         elif q in red: bad['redirected '+v].add(p)
         elif an and q=='/' and f'id="{an}"' not in open(S+'/index.html').read(): bad[v].add(p)
-    for k in ['static-media','wp-content','__CONFIG','tve_','undefined','project manager','financ','490-3138','BLOG_ORIGIN','workers.dev']:
+    for k in ['static-media','wp-content','__CONFIG','tve_','undefined','project manager','financ','250-9396','209-9092','2509396','BLOG_ORIGIN','workers.dev']:
         if re.search(k,re.sub(r'<style[\s\S]*?</style>','',body),re.I) and not (p.startswith('/blog/') and k=='financ'): W[k].add(p)
     if len(re.findall(r'<h1\b',body))!=1: W['h1 count'].add(p)
     if 'name="description"' not in t: W['nodesc'].add(p)

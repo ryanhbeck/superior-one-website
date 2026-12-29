@@ -5,12 +5,12 @@
   const WIDGET = 'https://portal.superioroneroofing.net/embed/lead-widget.js';
   const boxes = document.querySelectorAll('[data-estimate-form]');
   for (const box of boxes) {
-    box.innerHTML = '<h3>Request a free estimate</h3><p>Tell us where to reach you and a sales rep will follow up.</p><div class="slot"></div><p class="alt">Prefer to talk? Call <a href="tel:+13212509396">(321) 250-9396</a></p>';
+    box.innerHTML = '<h3>Request a free estimate</h3><p>Tell us where to reach you and a sales rep will follow up.</p><div class="slot"></div><p class="alt">Prefer to talk? Call <a href="tel:+13214903138">(321) 490-3138</a></p>';
     const slot = box.querySelector('.slot');
     if (live) {
       const s = document.createElement('script');
       s.src = WIDGET; s.async = true;
-      s.onerror = () => { slot.textContent = 'The form could not load. Please call or text us at (321) 250-9396.'; };
+      s.onerror = () => { slot.textContent = 'The form could not load. Please call or text us at (321) 490-3138.'; };
       slot.appendChild(s);
     } else {
       // Test addresses: show what the form looks like, but send nothing.
