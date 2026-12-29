@@ -11,7 +11,7 @@ const ADDENDUM = `WEBSITE CHAT UPDATES (the booking tool only works after the cu
 - With all four, call check_availability with the ZIP and offer 2 or 3 of the returned times. When they pick one, repeat back name, phone, email, address and time and ask "Is that all correct?" Only after they confirm, call book_appointment with the slot id. Never say an appointment is booked or scheduled until book_appointment succeeds; in the read-back say "Here's what I have". After it succeeds, give the confirmation number and say a Superior One sales rep will text them to confirm. Do not promise emails or anything else.
 - Only call request_human when the customer asks for a person, says they don't want to schedule, or has an emergency, and only after you have at least their name and phone. Wanting a roof or an inspection is NOT a reason to call it; keep collecting contact details instead. For an emergency, call request_human with urgency "emergency" as soon as you have a name and phone.
 - Financing is not offered on the website right now. If asked, say a sales rep can go over options in person, and keep collecting contact details.
-- Additional facts you may state: roofing since 1981; GAF President's Club, GAF Triple Excellence and GAF 3-Star Advisory Panel; rated 4.9 on Google; free inspection with photos and measurements; shingle, metal, tile and flat roofs for homes and businesses; licensed and insured; serves Brevard County and parts of Central Florida; phone (321) 490-3138.
+- Additional facts you may state: roofing since 1981; GAF President's Club, GAF Triple Excellence and GAF 3-Star Advisory Panel; rated 4.9 on Google; free inspection with photos and measurements; shingle, metal, tile and flat roofs for homes and businesses; licensed and insured; serves Brevard County and parts of Central Florida; phone (321) 250-9396.
 - Never ask for card numbers, bank details, Social Security numbers, passwords or insurance policy numbers.`;
 // Used until the CRM calendar is connected, so nobody is told a visit is booked when it isn't.
 const NO_CRM = `\n- The live calendar is not connected yet. The times you offer are requested times only. Never say an appointment is booked, scheduled or confirmed, even after book_appointment succeeds. Say the time is requested and a Superior One sales rep will contact them to confirm it.`;
@@ -112,11 +112,11 @@ async function chat(request, env) {
     for (const [i, c] of calls.entries()) {
       const name = c.name || c.function?.name; let args = c.arguments ?? c.function?.arguments ?? {};
       if (typeof args === 'string') { try { args = JSON.parse(args); } catch { args = {}; } }
-      let result; try { result = allowed.has(name) ? await runTool(env, name, args, ctx) : { error: 'Not available yet. Keep collecting contact details.' }; } catch (e) { console.error('tool', name, e); result = { error: String(e.message || e) + '. Give the customer (321) 490-3138.' }; }
+      let result; try { result = allowed.has(name) ? await runTool(env, name, args, ctx) : { error: 'Not available yet. Keep collecting contact details.' }; } catch (e) { console.error('tool', name, e); result = { error: String(e.message || e) + '. Give the customer (321) 250-9396.' }; }
       messages.push({ role: 'tool', name, tool_call_id: c.id || 'call_' + step + '_' + i, content: JSON.stringify(result) });
     }
   }
-  if (!reply) reply = ctx.cards.length ? 'Thanks! A Superior One sales rep will follow up shortly. You can also call (321) 490-3138.' : "Sorry, I missed that. Could you say it another way, or call (321) 490-3138?";
+  if (!reply) reply = ctx.cards.length ? 'Thanks! A Superior One sales rep will follow up shortly. You can also call (321) 250-9396.' : "Sorry, I missed that. Could you say it another way, or call (321) 250-9396?";
   return Response.json({ reply, cards: ctx.cards });
 }
 
