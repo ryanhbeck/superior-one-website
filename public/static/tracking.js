@@ -53,9 +53,9 @@
   document.addEventListener('click', event => {
     if (event.target.closest?.('a[href^="tel:" i]')) record('click_to_call');
   }, true);
-  // The chat sends this once per conversation, when a visit or callback request is saved.
+  // The CRM form reports this after a request is submitted.
   let sent = false;
-  window.addEventListener('s1-chat-lead', () => {
+  window.addEventListener('s1fl-lead-widget:submitted', () => {
     if (sent) return; sent = true;
     layer.push({event: 's1fl_lead_submitted'});
     window.oaiq('measure', 'lead_created', {type: 'customer_action'});

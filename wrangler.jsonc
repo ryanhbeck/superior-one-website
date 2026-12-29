@@ -1,12 +1,5 @@
 {
   "name": "superior-one-roofing",
-  "main": "src/index.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page" },
-  "ai": { "binding": "AI" },
-  // Create one in the company account: npx wrangler kv namespace create LEADS, then paste its id here.
-  "kv_namespaces": [{ "binding": "LEADS", "id": "REPLACE_WITH_COMPANY_KV_ID" }],
-  // CRM_BASE_URL is the CRM's booking API. The key is a secret: npx wrangler secret put CRM_API_KEY
-  "vars": { "CRM_BASE_URL": "", "CRM_API_KEY_HEADER": "" },
-  "observability": { "enabled": true }
+  "assets": { "directory": "./public", "not_found_handling": "404-page" }
 }

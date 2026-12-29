@@ -8,7 +8,7 @@ for f in pages:
     body=re.sub(r'<script[\s\S]*?</script>','',t)
     for a,v in re.findall(r'\b(href|src|poster)="([^"]*)"',body):
         v=html.unescape(v); n+=1
-        if v.startswith(('tel:','mailto:','data:')): continue
+        if v.startswith(('tel:','sms:','mailto:','data:')): continue
         if v.startswith('http'):
             if 'superioroneroofing.com' in v and 'rel="canonical"' not in body[max(0,body.find(v)-60):body.find(v)] : old[v].add(p)
             if 'workers.dev' in v: bad[v].add(p)
@@ -22,7 +22,7 @@ for f in pages:
         if not ex(q): bad[v].add(p)
         elif q in red: bad['redirected '+v].add(p)
         elif an and q=='/' and f'id="{an}"' not in open(S+'/index.html').read(): bad[v].add(p)
-    for k in ['static-media','wp-content','__CONFIG','tve_','undefined','project manager','financ','fill out','490-3138','BLOG_ORIGIN','workers.dev']:
+    for k in ['static-media','wp-content','__CONFIG','tve_','undefined','project manager','financ','490-3138','BLOG_ORIGIN','workers.dev']:
         if re.search(k,re.sub(r'<style[\s\S]*?</style>','',body),re.I) and not (p.startswith('/blog/') and k=='financ'): W[k].add(p)
     if len(re.findall(r'<h1\b',body))!=1: W['h1 count'].add(p)
     if 'name="description"' not in t: W['nodesc'].add(p)
