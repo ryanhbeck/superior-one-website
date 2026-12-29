@@ -20,4 +20,4 @@ It is the CRM's own form (`portal.superioroneroofing.net/embed/lead-widget.js`),
 Visitor tracking (`public/static/tracking.js`) only runs on superioroneroofing.com.
 
 ## Bringing the chat back
-The git tag `chatbot-version` is the last version of the site with the chat on every page. `chatbot/` holds its server code, page code and Cloudflare settings. It needs a KV store for leads, and a CRM booking API before it can book visits.
+Commit `9fd524f` is the last version of the site with the chat on every page. `chatbot/` holds its server code, page code and Cloudflare settings. It needs a KV store for leads, and a CRM booking API before it can book visits.
